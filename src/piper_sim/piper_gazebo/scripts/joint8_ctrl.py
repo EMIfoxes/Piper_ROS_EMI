@@ -13,19 +13,16 @@ class GripperMirrorController(Node):
             JointTrajectoryControllerState,
             '/gripper_controller/controller_state',
             self.joint_state_callback,
-            10
-        )
+            10)
 
         # 发布 joint8 控制命令
         self.publisher = self.create_publisher(
             JointTrajectory,
             '/gripper8_controller/joint_trajectory',
-            10
-        )
+            10)
 
         # 定时器，控制每秒发布的频率
         self.timer = self.create_timer(0.02, self.publish_joint8_command)
-
         self.joint7_position = None  # 用于存储 joint7 的位置
 
     def joint_state_callback(self, msg):

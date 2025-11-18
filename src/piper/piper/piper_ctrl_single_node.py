@@ -29,7 +29,7 @@ class PiperRosNode(Node):
         self.declare_parameter('gripper_exist', True)
         self.declare_parameter('gripper_val_mutiple', 1)
 
-        self.can_port = self.get_parameter('can_port').get_parameter_value().string_value
+        self.can_port = self.get_parameter('can_port').get_parameter_value().string_value 
         self.auto_enable = self.get_parameter('auto_enable').get_parameter_value().bool_value
         self.gripper_exist = self.get_parameter('gripper_exist').get_parameter_value().bool_value
         self.gripper_val_mutiple = self.get_parameter('gripper_val_mutiple').get_parameter_value().integer_value
@@ -40,12 +40,12 @@ class PiperRosNode(Node):
         self.get_logger().info(f"gripper_exist is {self.gripper_exist}")
         self.get_logger().info(f"gripper_val_mutiple is {self.gripper_val_mutiple}")
         # Publishers
-        self.joint_pub = self.create_publisher(JointState, 'joint_states_single', 1)
-        self.joint_ctrl_pub = self.create_publisher(JointState, 'joint_ctrl', 1)
-        self.arm_status_pub = self.create_publisher(PiperStatusMsg, 'arm_status', 1)
-        self.end_pose_pub = self.create_publisher(Pose, 'end_pose', 1)
+        self.joint_pub = self.create_publisher(JointState, 'joint_states_single', 1) # 发布关节状态
+        self.joint_ctrl_pub = self.create_publisher(JointState, 'joint_ctrl', 1)     # 发布关节控制状态
+        self.arm_status_pub = self.create_publisher(PiperStatusMsg, 'arm_status', 1) # 发布机械臂状态
+        self.end_pose_pub = self.create_publisher(Pose, 'end_pose', 1)               # 发布末端位姿
         # Service
-        self.motor_srv = self.create_service(Enable, 'enable_srv', self.handle_enable_service)
+        self.motor_srv = self.create_service(Enable, 'enable_srv', self.handle_enable_service) # 机械臂使能服务
         # Joint
         self.joint_states = JointState()
         self.joint_states.name = ['joint1', 'joint2', 'joint3', 'joint4', 'joint5', 'joint6', 'gripper']
@@ -65,11 +65,11 @@ class PiperRosNode(Node):
         self.piper.ConnectPort()
 
         # Start subscription thread
-        self.create_subscription(PosCmd, 'pos_cmd', self.pos_callback, 1)
-        self.create_subscription(JointState, 'joint_ctrl_single', self.joint_callback, 1)
-        self.create_subscription(Bool, 'enable_flag', self.enable_callback, 1)
+        self.create_subscription(PosCmd, 'pos_cmd', self.pos_callback, 1) # 订阅位置指令
+        self.create_subscription(JointState, 'joint_ctrl_single', self.joint_callback, 1) # 订阅关节指令
+        self.create_subscription(Bool, 'enable_flag', self.enable_callback, 1) # 订阅使能指令
 
-        self.publisher_thread = threading.Thread(target=self.publish_thread)
+        self.publisher_thread = threading.Thread(target=self.publish_thread) # 创建发布线程
         self.publisher_thread.start()
 
     def GetEnableFlag(self):
@@ -304,7 +304,6 @@ class PiperRosNode(Node):
                     self.piper.GripperCtrl(abs(joint_6), gripper_effort, 0x01, 0)
                 else:
                     self.piper.GripperCtrl(abs(joint_6), 1000, 0x01, 0)
-
 
     def enable_callback(self, enable_flag: Bool):
         """Callback function for enabling the robotic arm

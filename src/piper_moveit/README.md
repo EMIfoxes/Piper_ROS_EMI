@@ -89,7 +89,7 @@ ros2 launch piper_with_gripper_moveit demo.launch.py
 
 见 [piper_gazebo](../piper_sim/README.md#1-gazebo仿真)
 
-#### 5.1.2 moveit控制
+#### 4.1.2 moveit控制
 
 ```bash
 cd ~/piper_ros
@@ -110,13 +110,13 @@ ros2 launch piper_with_gripper_moveit piper_moveit.launch.py
 ros2 launch piper_no_gripper_moveit piper_moveit.launch.py
 ```
 
-### 5.2 mujoco
+### 4.2 mujoco
 
-#### 5.2.1 moveit控制（先运行moveit）
+#### 4.2.1 moveit控制（先运行moveit）
 
 同 [3.2 moveit2控制](#32-moveit2控制)
 
-#### 5.2.2 运行mujoco
+#### 4.2.2 运行mujoco
 
 见 [piper_mujoco](../piper_sim/README.md#2-mujoco仿真)
 

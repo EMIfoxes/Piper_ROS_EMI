@@ -7,7 +7,6 @@ from launch.substitutions import LaunchConfiguration
 from launch.actions import IncludeLaunchDescription  # Correct import method
 from launch_ros.actions import Node  # Remains unchanged
 from ament_index_python.packages import get_package_share_directory
-
 import os
 
 

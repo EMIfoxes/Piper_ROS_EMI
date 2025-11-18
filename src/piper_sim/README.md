@@ -139,7 +139,7 @@ source install/setup.bash
 ros2 launch piper_description display_urdf.launch.py
 ```
 
-#### 2.3 piper mujoco仿真(无夹爪)
+### 2.3 piper mujoco仿真(无夹爪)
 
 mujoco仿真运行
 

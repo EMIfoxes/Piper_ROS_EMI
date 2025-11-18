@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # coding=utf-8
 
-import sys
-print(sys.executable)
+# import sys
+# print(sys.executable)
 
 import rclpy
 from rclpy.node import Node
@@ -17,23 +17,38 @@ from ament_index_python.packages import get_package_share_directory
 
 class MujocoModel(Node):
     def __init__(self):
-        super().__init__("mujoco_joint_controller")
+
+        """
+        初始化 MuJoCo 模型节点
+        设置 ROS 2 订阅器、加载 MuJoCo 模型、初始化仿真器和可视化器
+        """
+        super().__init__("mujoco_joint_controller")  # 继承并初始化 ROS 2 节点
+        # 创建订阅器，监听 /joint_states 话题，使用 joint_state_callback 回调函数，队列大小为 10
         self.create_subscription(JointState, "/joint_states", self.joint_state_callback, 10)
 
-        # 初始化 joint_targets 字典
+        # 初始化 joint_targets 字典，用于存储目标关节角度
         self.joint_targets = {}
 
+        # 获取包的共享目录路径
         pkg_share_dir = get_package_share_directory('piper_description')
+        # 构建模型文件的完整路径
         model_path = os.path.join(pkg_share_dir, 'mujoco_model', 'piper_description.xml')
+        # 获取模型文件的绝对路径
         model_path = os.path.abspath(model_path)
 
+        # 记录模型路径信息
         self.get_logger().info(f"The model path is: {model_path}")
 
+        # 从文件加载 MuJoCo 模型
         model = mujoco_py.load_model_from_path(model_path)
+        # 创建 MuJoCo 仿真器
         self.sim = MjSim(model)
+        # 创建 MuJoCo 可视化器
         self.viewer = MjViewer(self.sim)
 
+        # 创建定时器，每 0.01 秒（100Hz）执行一次 control_loop 函数
         self.timer = self.create_timer(0.01, self.control_loop)  # 100Hz 控制循环
+        # 设置角度误差容忍度
         self.tolerance = 0.05  # 角度误差容忍度
 
     def joint_state_callback(self, msg):
