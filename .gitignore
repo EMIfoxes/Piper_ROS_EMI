@@ -17,4 +17,7 @@ oculus_reader
 oculus_reader/oculus_reader
 **/__pycache__/
 .thumbs
+
+#子模块
 piper_sdk_demo/
+Piper_sdk_ui/
